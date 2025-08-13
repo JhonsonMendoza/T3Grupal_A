@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Quiz Rápido: El Duelo de Conocimiento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- PANTALLA DE LOGIN -->
+        <section id="pantalla-login" class="login-card">
+            <div class="login-header">
+                <h1>Quiz Rápido 🧠</h1>
+                <p>Elige tu rol y escribe tu nombre para comenzar</p>
+            </div>
+            <form id="form-login" class="login-form">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input id="login-nombre" placeholder="Escribe tu nombre" required />
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="login-rol" required>
+                        <option value="">Selecciona...</option>
+                        <option value="docente">Docente</option>
+                        <option value="estudiante">Estudiante</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-btn">Entrar al juego</button>
+            </form>
+        </section>
+
+
+        <!-- PANTALLA DEL JUEGO -->
+        <section id="pantalla-juego" class="hidden">
+            <div id="nombre-usuario" class="tag"></div>
+
+            <!-- Vista del Docente -->
+            <section id="panel-docente" class="card hidden">
+                <h2>Panel Docente</h2>
+                <form id="form-docente">
+                    <label>
+                        Pregunta:
+                        <textarea id="docente-pregunta" required placeholder="Ej: ¿Capital de Ecuador?"></textarea>
+                    </label>
+                    <label>
+                        Respuesta correcta:
+                        <input id="docente-respuesta" required placeholder="Ej: Quito" />
+                    </label>
+                    <button type="submit">Publicar pregunta</button>
+                </form>
+            </section>
+
+            <!-- Vista común -->
+            <section class="card">
+                <h2>Pregunta actual</h2>
+                <div id="pregunta-actual" class="pregunta">No hay pregunta publicada aún.</div>
+                <div id="panel-responder" class="responder">
+                    <input id="respuesta-input" placeholder="Tu respuesta..." disabled />
+                    <button id="respuesta-btn" disabled>Responder</button>
+                </div>
+                <div id="estado-ronda" class="estado"></div>
+                <div id="ganador" class="ganador"></div>
+            </section>
+        </section>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./client.js"></script>
+</body>
+
+</html>
